@@ -1,0 +1,10 @@
+# 평가 건 저장 파일에는 고객 정보가 담기므로 절대 커밋하지 않는다.
+*.json
+!data/lawParams.json
+
+# 엑셀 내보내기 결과물
+*.xlsx
+*.xls
+
+.DS_Store
+Thumbs.db
