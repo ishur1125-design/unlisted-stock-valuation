@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산 엔진 골든 테스트</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 20px; }
+  #summary { padding: 12px 16px; border-radius: 6px; font-weight: 600; margin: 16px 0; }
+  .ok { background: #e6f7ec; color: #106b33; }
+  .ng { background: #fdeaea; color: #a11; }
+  li { margin: 8px 0; }
+  .badge { display: inline-block; min-width: 44px; text-align: center; padding: 1px 6px;
+           border-radius: 4px; font-size: 12px; font-weight: 700; margin-right: 8px; }
+  .badge.p { background: #106b33; color: #fff; }
+  .badge.f { background: #a11; color: #fff; }
+  .detail { color: #666; font-size: 13px; margin-left: 52px; }
+</style>
+</head>
+<body>
+<h1>비상장주식 가치평가 — 계산 엔진 골든 테스트</h1>
+<p>법령 파라미터나 계산 로직을 수정한 뒤에는 이 페이지를 열어 모두 PASS 인지 확인하십시오.</p>
+<div id="summary">실행 중…</div>
+<ul id="results"></ul>
+<script type="module">
+  import { runTests } from './golden.js';
+  const results = runTests();
+  const passed = results.filter(r => r.pass).length;
+  const s = document.getElementById('summary');
+  s.textContent = `${passed} / ${results.length} 통과` + (passed === results.length ? ' — 이상 없음' : ' — 실패 항목 확인 필요');
+  s.className = passed === results.length ? 'ok' : 'ng';
+  document.getElementById('results').innerHTML = results.map(r =>
+    `<li><span class="badge ${r.pass ? 'p' : 'f'}">${r.pass ? 'PASS' : 'FAIL'}</span>${r.name}
+     <div class="detail">${r.detail}</div></li>`).join('');
+  window.__testResult = { passed, total: results.length, results };
+</script>
+</body>
+</html>

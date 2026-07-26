@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비상장주식 가치평가 — 상증세법 보충적 평가</title>
+<meta name="description" content="상속세 및 증여세법에 따른 비상장주식 보충적 평가 계산기. 모든 계산은 브라우저 안에서만 수행됩니다.">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📊</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>비상장주식 가치평가</h1>
+    <span class="tag">상증세법 보충적 평가</span>
+  </div>
+  <div class="summary">
+    <div><span class="lbl">1주당 평가액(할증 후)</span><strong id="topPerShare">—</strong><span class="unit">원</span></div>
+    <div><span class="lbl">회사가치</span><strong id="topCompany">—</strong><span class="unit">원</span></div>
+    <div class="rulechip">적용 규정: <span id="topRule">—</span></div>
+  </div>
+  <div class="actions">
+    <button data-act="open">불러오기</button>
+    <button data-act="save">저장</button>
+    <button data-act="xlsx">엑셀 내보내기</button>
+    <button data-act="print">인쇄</button>
+    <button data-act="reset" class="danger">초기화</button>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<section id="meta" class="meta"></section>
+
+<nav id="tabs" class="tabs"></nav>
+
+<div id="warnings" class="banner" hidden></div>
+
+<main id="content"></main>
+
+<footer class="foot">
+  <p>
+    모든 계산과 데이터는 이 브라우저 안에서만 처리되며 외부로 전송되지 않습니다.
+    법령 파라미터 최종 수정일: <span id="lawVersion">—</span>
+  </p>
+  <p class="disclaimer">
+    본 도구의 산출 결과는 실무 참고용입니다. 실제 신고·평가에 사용하기 전 반드시 담당 전문가의 검토를 거치십시오.
+    개별 사안의 사실관계에 따라 평가방법과 결과가 달라질 수 있습니다.
+  </p>
+</footer>
+
+<script type="module">
+  import { init } from './js/ui.js';
+  init();
+</script>
+</body>
+</html>
